@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Must every sequence $(s_n)_{n\\ge 0}$ that admits a sequence of generalized action graphs satisfy the following conditions? The initial term is $s_0=1$, and there is a sequence $(z_i)_{i\\ge 1}$ of strictly positive integers such that $z_1=s_1$ and, for every integer $n\\ge 2$,\n$$\ns_n=z_n+\\sum_{i=1}^{n-1}z_i s_{n-i}.\n$$",
+      "id": "necessity-and-scope",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ s : ℕ → ℕ, (∀ n : ℕ, 0 < s n) → actionGraphsRealize s →\n    s 0 = 1 ∧ actionGraphPositiveDecomposition s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $(s_n)_{n\\ge 0}$ be a sequence of positive integers. In a sequence $(G_n)_{n\\ge 0}$ of generalized action graphs, vertices are labeled by the stage at which they are introduced. Each new vertex after stage zero is attached as a child of a vertex in the previous graph, with an edge pointing toward the child. The sequence realizes $(s_n)_{n\\ge 0}$ if it satisfies the following axioms.",
+      "id": "term-domain-and-birth-labels",
+      "lean_fragment": "abbrev ActionGraphVertex (s : ℕ → ℕ) := Σ label : ℕ, Fin (s label)\n\nabbrev ActionGraphStage (s : ℕ → ℕ) (n : ℕ) :=\n  {v : ActionGraphVertex s // v.1 ≤ n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. The graph $G_0$ consists of $s_0$ vertices labeled zero with no edges. At each stage $n\\ge 1$, retain the previous graph and attach exactly $s_n$ new vertices with label $n$.",
+      "id": "initial-and-successor-graphs",
+      "lean_fragment": "abbrev ActionGraphVertex (s : ℕ → ℕ) := Σ label : ℕ, Fin (s label)\n\nabbrev ActionGraphStage (s : ℕ → ℕ) (n : ℕ) :=\n  {v : ActionGraphVertex s // v.1 ≤ n}\n\ndef actionGraphStageEdge {s : ℕ → ℕ} {n : ℕ}\n    (edge : ActionGraphVertex s → ActionGraphVertex s → Prop)\n    (v w : ActionGraphStage s n) : Prop :=\n  edge v.val w.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $(s_n)_{n\\ge 0}$ be a sequence of positive integers. In a sequence $(G_n)_{n\\ge 0}$ of generalized action graphs, vertices are labeled by the stage at which they are introduced. Each new vertex after stage zero is attached as a child of a vertex in the previous graph, with an edge pointing toward the child. The sequence realizes $(s_n)_{n\\ge 0}$ if it satisfies the following axioms.",
+      "id": "parent-and-edge-orientation",
+      "lean_fragment": "def actionGraphsRealize (s : ℕ → ℕ) : Prop :=\n  ∃ edge : ActionGraphVertex s → ActionGraphVertex s → Prop,\n    (∀ v w : ActionGraphVertex s, edge v w → v.1 < w.1) ∧\n    (∀ w : ActionGraphVertex s, 0 < w.1 → ∃! v : ActionGraphVertex s, edge v w) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. For every $n\\ge 0$ and every vertex of $G_n$, the subtree induced by that vertex and its directed descendants is isomorphic as a rooted directed tree to some $G_k$ with $0\\le k\\le n$. The labels in the copy may be shifted by a common additive offset.",
+      "id": "shifted-induced-subtrees",
+      "lean_fragment": "abbrev ActionGraphSubtree {s : ℕ → ℕ} {n : ℕ}\n    (edge : ActionGraphVertex s → ActionGraphVertex s → Prop)\n    (v : ActionGraphStage s n) :=\n  {w : ActionGraphStage s n // Relation.ReflTransGen (actionGraphStageEdge edge) v w}\n\ndef actionGraphSubtreeIso {s : ℕ → ℕ} {n : ℕ}\n    (edge : ActionGraphVertex s → ActionGraphVertex s → Prop)\n    (v : ActionGraphStage s n) (k : ℕ) : Prop :=\n  ∃ equiv : ActionGraphStage s k ≃ ActionGraphSubtree edge v,\n    (∀ u : ActionGraphStage s k, u.val.1 = 0 → (equiv u).val = v) ∧\n    (∀ u w : ActionGraphStage s k,\n      actionGraphStageEdge edge u w ↔\n        actionGraphStageEdge edge (equiv u).val (equiv w).val) ∧\n    (∀ u : ActionGraphStage s k, (equiv u).val.val.1 = u.val.1 + v.val.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. For every $n\\ge 0$ and every vertex of $G_n$, the subtree induced by that vertex and its directed descendants is isomorphic as a rooted directed tree to some $G_k$ with $0\\le k\\le n$. The labels in the copy may be shifted by a common additive offset.",
+      "id": "subtree-stage-range",
+      "lean_fragment": "    (∀ (n : ℕ) (v : ActionGraphStage s n),\n      ∃ k : ℕ, k ≤ n ∧ actionGraphSubtreeIso edge v k) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3. Every leaf of $G_n$ has label $n$.",
+      "id": "leaf-label",
+      "lean_fragment": "    (∀ (n : ℕ) (v : ActionGraphStage s n),\n      (∀ w : ActionGraphStage s n, ¬ actionGraphStageEdge edge v w) → v.val.1 = n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must every sequence $(s_n)_{n\\ge 0}$ that admits a sequence of generalized action graphs satisfy the following conditions? The initial term is $s_0=1$, and there is a sequence $(z_i)_{i\\ge 1}$ of strictly positive integers such that $z_1=s_1$ and, for every integer $n\\ge 2$,\n$$\ns_n=z_n+\\sum_{i=1}^{n-1}z_i s_{n-i}.\n$$",
+      "id": "positive-coefficients-and-recurrence",
+      "lean_fragment": "def actionGraphPositiveDecomposition (s : ℕ → ℕ) : Prop :=\n  ∃ z : ℕ → ℕ,\n    (∀ i : ℕ, 1 ≤ i → 0 < z i) ∧\n    z 1 = s 1 ∧\n    (∀ n : ℕ, 2 ≤ n →\n      s n = z n + Finset.sum (Finset.Icc 1 (n - 1)) (fun i => z i * s (n - i)))\n\ndef wishpool_target_prop : Prop :=\n  ∀ s : ℕ → ℕ, (∀ n : ℕ, 0 < s n) → actionGraphsRealize s →\n    s 0 = 1 ∧ actionGraphPositiveDecomposition s",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7a7706fa1703f9d268ef8ded1dba527b4e90d6d5",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement uses one graph family for all stages. It retains the initial normalization, the equality for the first coefficient, strict positivity of all coefficients at positive indices, and the recurrence at every later index.",
+      "credit": "Sarah Klanderman, Katy McDicken, and Amelia Tebbe posed the necessity question and proved the sufficient direction. They credit Ali Cochran for the earlier recurrence for root child counts. Trureturing exhibited a family of directed paths that refutes necessity by forcing the second coefficient to be zero.",
+      "motivation": "The paper gives a sufficient construction criterion for generalized action graphs. Its final question asks whether every positive integer sequence realized by one such family must satisfy the same criterion.",
+      "statement": "Must every sequence $(s_n)_{n\\ge 0}$ that admits a sequence of generalized action graphs satisfy the following conditions? The initial term is $s_0=1$, and there is a sequence $(z_i)_{i\\ge 1}$ of strictly positive integers such that $z_1=s_1$ and, for every integer $n\\ge 2$,\n$$\ns_n=z_n+\\sum_{i=1}^{n-1}z_i s_{n-i}.\n$$",
+      "title": "Are the construction conditions for generalized action graphs necessary?"
+    },
+    "zh": {
+      "contribution": "形式化用同一个图序列覆盖全部阶段，并保留首项为一、第一项系数等于数列在下标一处的项、所有正下标处系数严格为正，以及从下标二开始的递推。",
+      "credit": "Sarah Klanderman、Katy McDicken 和 Amelia Tebbe 提出必要性问题并证明充分方向。论文将较早的根子顶点个数递推归功于 Ali Cochran。Trureturing 用有向链图序列迫使第二项系数为零，从而否证必要性。",
+      "motivation": "论文给出了构造广义作用图的充分判据，并在结尾询问每个能由同一个广义作用图序列逐阶段实现的正整数数列是否都必须满足该判据。",
+      "statement": "对于每个能够由广义作用图序列实现的数列 $(s_n)_{n\\ge 0}$，下列条件是否必然成立？首项为 $s_0=1$，且存在严格正整数数列 $(z_i)_{i\\ge 1}$，使得 $z_1=s_1$，并且对每个整数 $n\\ge 2$，\n$$\ns_n=z_n+\\sum_{i=1}^{n-1}z_i s_{n-i}.\n$$",
+      "title": "广义作用图的构造条件是否必要？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-070353-8079-NecessityOfTheGeneralizedActionGraphConstructionConditions",
+  "review_scope": {
+    "boundary_cases": "Stage zero is edgeless. A subtree comparison may use stage zero or the current stage. The coefficient at index zero is unused and the first coefficient is specified separately.",
+    "correspondence": {
+      "conclusion": "The initial term is one and there is a single sequence of strictly positive coefficients meeting the first coefficient condition and every later recurrence.",
+      "correspondence": "The Lean carrier stores the birth label and a vertex index. Stage restriction retains old vertices and edges, and the subtree equivalences preserve roots, edges, and shifted labels.",
+      "definitions": "Definition Four dot One and Section Four subsection One give stage extension, a rooted induced subtree for every vertex with a common additive label shift, and the current-stage leaf label. The outward child attachments implement the rooted tree convention used in the construction.",
+      "hypotheses": "The input is a positive integer sequence and the existence of one infinite graph family realizing its terms under the three axioms.",
+      "reviewer": "site-review-fy4MemIU2yOtmOIXU2cVxTY8BXO-3QHy8XMyxinVCKI",
+      "scope": "The proposition records the original general necessity question posed by Klanderman, McDicken, and Tebbe. The sufficient direction and the fixed super Catalan graph identities have different quantifiers. The directed path disproof is a later complete solution to this necessity question.",
+      "source_statement": "The last paragraph of Section Six in the first arXiv version asks whether the hypotheses of Theorem Two dot One are necessary for a realizing family to exist."
+    },
+    "dependencies": "The mathematical correspondence uses the preprint definition, its label shift convention and the stated sufficient conditions. The target imports Mathlib for finite sums and graph reachability.",
+    "domains": "Sequence indices and labels are natural numbers. Sequence values are positive at every index. Coefficients are positive at each positive index.",
+    "nonvacuity": "The constant sequence one is realized by the finite directed paths at all stages. The recorded refutation uses this witness and strict positivity of the second coefficient.",
+    "preparer": "site-publication-7a7706fa1703f9d268ef8ded1dba527b4e90d6d5",
+    "reviewer": "site-review-fy4MemIU2yOtmOIXU2cVxTY8BXO-3QHy8XMyxinVCKI",
+    "source_sha256": "eeaf1e7a93e694574ae00f28ee9b63b47fc45bab600bb8689d91c3cc1ea221b5",
+    "target_digest": "867c9e664430f6c8d4979ab2e037ea40efeb3380617c72d7ac2bb4283f7a10fa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sarah Klanderman",
+      "Katy McDicken",
+      "Amelia Tebbe"
+    ],
+    "locator": "Section Six, Further Questions, final paragraph on page fifteen. See Theorem Two dot One on page one and Definition Four dot One and the isomorphism convention on page nine.",
+    "path": "README.md",
+    "prior_credit": "Klanderman, McDicken, and Tebbe pose the necessity question and prove the sufficient direction. Section Five credits Ali Cochran with the earlier recurrence for the multiplicities at the root.",
+    "revision": "7a7706fa1703f9d268ef8ded1dba527b4e90d6d5",
+    "sha256": "eeaf1e7a93e694574ae00f28ee9b63b47fc45bab600bb8689d91c3cc1ea221b5"
+  },
+  "source_digest": "eeaf1e7a93e694574ae00f28ee9b63b47fc45bab600bb8689d91c3cc1ea221b5",
+  "sources": {
+    "README.md": {
+      "sha256": "eeaf1e7a93e694574ae00f28ee9b63b47fc45bab600bb8689d91c3cc1ea221b5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev ActionGraphVertex (s : ℕ → ℕ) := Σ label : ℕ, Fin (s label)\n\nabbrev ActionGraphStage (s : ℕ → ℕ) (n : ℕ) :=\n  {v : ActionGraphVertex s // v.1 ≤ n}\n\ndef actionGraphStageEdge {s : ℕ → ℕ} {n : ℕ}\n    (edge : ActionGraphVertex s → ActionGraphVertex s → Prop)\n    (v w : ActionGraphStage s n) : Prop :=\n  edge v.val w.val\n\nabbrev ActionGraphSubtree {s : ℕ → ℕ} {n : ℕ}\n    (edge : ActionGraphVertex s → ActionGraphVertex s → Prop)\n    (v : ActionGraphStage s n) :=\n  {w : ActionGraphStage s n // Relation.ReflTransGen (actionGraphStageEdge edge) v w}\n\ndef actionGraphSubtreeIso {s : ℕ → ℕ} {n : ℕ}\n    (edge : ActionGraphVertex s → ActionGraphVertex s → Prop)\n    (v : ActionGraphStage s n) (k : ℕ) : Prop :=\n  ∃ equiv : ActionGraphStage s k ≃ ActionGraphSubtree edge v,\n    (∀ u : ActionGraphStage s k, u.val.1 = 0 → (equiv u).val = v) ∧\n    (∀ u w : ActionGraphStage s k,\n      actionGraphStageEdge edge u w ↔\n        actionGraphStageEdge edge (equiv u).val (equiv w).val) ∧\n    (∀ u : ActionGraphStage s k, (equiv u).val.val.1 = u.val.1 + v.val.1)\n\ndef actionGraphsRealize (s : ℕ → ℕ) : Prop :=\n  ∃ edge : ActionGraphVertex s → ActionGraphVertex s → Prop,\n    (∀ v w : ActionGraphVertex s, edge v w → v.1 < w.1) ∧\n    (∀ w : ActionGraphVertex s, 0 < w.1 → ∃! v : ActionGraphVertex s, edge v w) ∧\n    (∀ (n : ℕ) (v : ActionGraphStage s n),\n      ∃ k : ℕ, k ≤ n ∧ actionGraphSubtreeIso edge v k) ∧\n    (∀ (n : ℕ) (v : ActionGraphStage s n),\n      (∀ w : ActionGraphStage s n, ¬ actionGraphStageEdge edge v w) → v.val.1 = n)\n\ndef actionGraphPositiveDecomposition (s : ℕ → ℕ) : Prop :=\n  ∃ z : ℕ → ℕ,\n    (∀ i : ℕ, 1 ≤ i → 0 < z i) ∧\n    z 1 = s 1 ∧\n    (∀ n : ℕ, 2 ≤ n →\n      s n = z n + Finset.sum (Finset.Icc 1 (n - 1)) (fun i => z i * s (n - i)))\n\ndef wishpool_target_prop : Prop :=\n  ∀ s : ℕ → ℕ, (∀ n : ℕ, 0 < s n) → actionGraphsRealize s →\n    s 0 = 1 ∧ actionGraphPositiveDecomposition s\n",
+    "state": "preparing",
+    "target_digest": "867c9e664430f6c8d4979ab2e037ea40efeb3380617c72d7ac2bb4283f7a10fa"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "询问已知的充分构造判据是否也给出了所有可由广义作用图实现的数列必须满足的限制。"
         }
       },
+      "review": {
+        "boundary_cases": "Stage zero is edgeless. A subtree comparison may use stage zero or the current stage. The coefficient at index zero is unused and the first coefficient is specified separately.",
+        "correspondence": {
+          "conclusion": "The initial term is one and there is a single sequence of strictly positive coefficients meeting the first coefficient condition and every later recurrence.",
+          "correspondence": "The Lean carrier stores the birth label and a vertex index. Stage restriction retains old vertices and edges, and the subtree equivalences preserve roots, edges, and shifted labels.",
+          "definitions": "Definition Four dot One and Section Four subsection One give stage extension, a rooted induced subtree for every vertex with a common additive label shift, and the current-stage leaf label. The outward child attachments implement the rooted tree convention used in the construction.",
+          "hypotheses": "The input is a positive integer sequence and the existence of one infinite graph family realizing its terms under the three axioms.",
+          "reviewer": "site-review-fy4MemIU2yOtmOIXU2cVxTY8BXO-3QHy8XMyxinVCKI",
+          "scope": "The proposition records the original general necessity question posed by Klanderman, McDicken, and Tebbe. The sufficient direction and the fixed super Catalan graph identities have different quantifiers. The directed path disproof is a later complete solution to this necessity question.",
+          "source_statement": "The last paragraph of Section Six in the first arXiv version asks whether the hypotheses of Theorem Two dot One are necessary for a realizing family to exist."
+        },
+        "dependencies": "The mathematical correspondence uses the preprint definition, its label shift convention and the stated sufficient conditions. The target imports Mathlib for finite sums and graph reachability.",
+        "domains": "Sequence indices and labels are natural numbers. Sequence values are positive at every index. Coefficients are positive at each positive index.",
+        "evidence": {
+          "audit_sha256": "705a0a6bc0076b133ee859c3c38a20f7a66bf3efbfa5dcdc35c4fdf83c649c75",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8746a0effc8d18de0433aaac10a12a00fe7648655db445c1804131271f110257"
+        },
+        "nonvacuity": "The constant sequence one is realized by the finite directed paths at all stages. The recorded refutation uses this witness and strict positivity of the second coefficient.",
+        "preparer": "site-publication-7a7706fa1703f9d268ef8ded1dba527b4e90d6d5",
+        "reviewer": "site-review-fy4MemIU2yOtmOIXU2cVxTY8BXO-3QHy8XMyxinVCKI",
+        "source_sha256": "eeaf1e7a93e694574ae00f28ee9b63b47fc45bab600bb8689d91c3cc1ea221b5",
+        "target_digest": "867c9e664430f6c8d4979ab2e037ea40efeb3380617c72d7ac2bb4283f7a10fa"
+      },
       "source": {
         "authors": [
           "Sarah Klanderman",
@@ -36,7 +60,7 @@
         "revision": "7a7706fa1703f9d268ef8ded1dba527b4e90d6d5",
         "sha256": "eeaf1e7a93e694574ae00f28ee9b63b47fc45bab600bb8689d91c3cc1ea221b5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "867c9e664430f6c8d4979ab2e037ea40efeb3380617c72d7ac2bb4283f7a10fa"
     }
   }
