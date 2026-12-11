@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The decomposition uses the first positive index separately and starts the finite sum recurrence at the second positive index.",
+      "clause": "necessity-and-scope",
+      "conclusion": "The conjunction asks for the first term to be one and for the entire strict positive decomposition to exist.",
+      "definitions": "The implication uses the realization predicate defined from the three graph axioms and a separate predicate for strict positive decomposition.",
+      "dependencies": "The statement relies on Theorem Two dot One for the list of conditions and on Definition Four dot One for realization.",
+      "hypotheses": "Every term, including the term numbered zero, is positive. The graph family is assumed to realize that very sequence.",
+      "nonvacuity": "The reported Trureturing family of finite directed paths realizes the constant sequence one at all stages.",
+      "quantifiers": "The target universally quantifies over one infinite sequence and assumes the existence of one graph family for that sequence at every stage.",
+      "scope_and_credit": "Klanderman, McDicken, and Tebbe ask this implication in Section Six. Their theorem establishes sufficiency and attributes the earlier root recurrence to Cochran.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Stage zero has only label-zero vertices. The last allowed label at a positive stage is the current stage index.",
+      "clause": "term-domain-and-birth-labels",
+      "conclusion": "The carrier construction gives an exact count for each generation and an inclusion of the older carriers into every later stage.",
+      "definitions": "The dependent pair stores the birth label and a finite index with exactly as many choices as the term at that label.",
+      "dependencies": "The encoding requires natural numbers, finite index types, and the label predicate defining the stage subtype.",
+      "hypotheses": "The positivity premise in the final target applies at every label and gives at least one vertex for each birth label.",
+      "nonvacuity": "The resulting carrier has one vertex for each eligible label in the constant-one example.",
+      "quantifiers": "Every birth label is a natural number, and the stage carrier ranges over all vertices born up through that stage.",
+      "scope_and_credit": "The sequence and its positive domain are in the theorem and the label-count convention is in the first graph axiom.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Restricting the edge relation to label zero removes all edges since no label is strictly below zero.",
+      "clause": "initial-and-successor-graphs",
+      "conclusion": "The initial graph has exactly the prescribed vertices and is edgeless. A successor retains the previous graph and adds exactly the prescribed new vertices.",
+      "definitions": "The stage edge relation restricts the same underlying predicate on the dependent pair carrier to vertices present in the stage.",
+      "dependencies": "The clause uses the finite size of the label fiber together with the common edge relation and its strict increase requirement.",
+      "hypotheses": "The later clause on the common relation forces the parent label to be strictly smaller than the child label.",
+      "nonvacuity": "Retention is compatible with growth by a single new terminal vertex at every positive stage.",
+      "quantifiers": "A common relation serves all stages and each stage selects the vertices with birth labels at most its index.",
+      "scope_and_credit": "The opening and successor clauses come from Axiom One in the preprint on page nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A label-zero vertex has no incoming edge. Positive birth labels guarantee an earlier stage for the unique parent.",
+      "clause": "parent-and-edge-orientation",
+      "conclusion": "These conditions give outward orientation, disallow loops and edges within a generation, and preserve all earlier directed edges under stage restriction.",
+      "definitions": "An incoming edge is the directed attachment from a vertex already present by the previous stage. A unique existing parent encodes attachment as a child.",
+      "dependencies": "The condition refers to the birth labels in the dependent carrier and to the restricted relation used by the subtree and leaf predicates.",
+      "hypotheses": "The first conjunct orders endpoint labels strictly and the second supplies exactly one incoming parent for each new vertex.",
+      "nonvacuity": "The finite directed path family has exactly one earlier parent at every noninitial vertex.",
+      "quantifiers": "The common edge relation is chosen once. The parent requirement quantifies over each vertex with positive birth label.",
+      "scope_and_credit": "Axiom Two uses rooted subtrees. The outward attachment interpretation is exhibited by the child additions in Section Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At stage zero the induced subtree of each vertex is a singleton. Only stage zero can be chosen, and the equivalence enforces the singleton initial graph.",
+      "clause": "shifted-induced-subtrees",
+      "conclusion": "The target requires a graph isomorphism with a common label translation, rather than a matching number of descendants alone.",
+      "definitions": "Reflexive transitive directed reachability defines the descendants including the root. The equivalence preserves and reflects every edge on the induced carriers.",
+      "dependencies": "The clause uses stage restriction and reflexive transitive closure, with the stage bound given separately by the realization predicate.",
+      "hypotheses": "The subtree lives inside the current stage. The isomorphism sends label-zero roots to the chosen vertex and shifts every label by that vertex birth label.",
+      "nonvacuity": "Every suffix of a directed path has the required induced structure and uses the same shift for all its vertices.",
+      "quantifiers": "For every stage and every vertex, the realization predicate chooses an index at most that stage and a rooted isomorphism for that choice.",
+      "scope_and_credit": "This obligation is Axiom Two on page nine, interpreted with the label shift convention of Section Four subsection One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The current graph index may be used. At the first stage the only admissible index is zero.",
+      "clause": "subtree-stage-range",
+      "conclusion": "The target binds the same chosen index in the range restriction and in the whole subtree isomorphism obligation.",
+      "definitions": "A natural index represents the graph chosen for comparison with the induced directed descendants of the vertex.",
+      "dependencies": "The bound uses the natural number domain and the isomorphism predicate spelled out in the previous clause.",
+      "hypotheses": "The only explicit numerical restriction on that index in the axiom is that it be at most the current index.",
+      "nonvacuity": "The directed path witness chooses the current stage minus the root birth label, within the permitted range.",
+      "quantifiers": "The chosen earlier or current graph index is existential for each pair of stage and vertex.",
+      "scope_and_credit": "The bound is the one stated in Axiom Two in Definition Four dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the initial stage its vertices have no outgoing edges and their labels are zero.",
+      "clause": "leaf-label",
+      "conclusion": "The conclusion identifies a leaf label with the current stage index, exactly as in the third axiom.",
+      "definitions": "A leaf is represented by the absence of an outgoing edge to any vertex in the same stage.",
+      "dependencies": "The statement uses the stage edge relation and the label carried by a vertex in the stage subtype.",
+      "hypotheses": "The absence of outgoing edges is tested in the restricted stage graph, so later children are irrelevant.",
+      "nonvacuity": "At every stage the last vertex in the directed path witness is a leaf carrying the current label.",
+      "quantifiers": "The assertion ranges over all stages and every vertex present at each stage.",
+      "scope_and_credit": "The leaf rule is Axiom Three of Definition Four dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero of the coefficient function is unused. Natural subtraction within the sum is exact because the summation indices do not exceed the current index.",
+      "clause": "positive-coefficients-and-recurrence",
+      "conclusion": "The conclusion makes the initial term one, equates the first coefficient and first positive term, and applies the displayed sum formula at every later index.",
+      "definitions": "The finite interval starts at one and ends at the predecessor of the current index, and the summand multiplies a coefficient by the earlier sequence term.",
+      "dependencies": "The finite sum uses natural arithmetic. With the initial term equal to one, extracting the last term gives the alternate journal convolution formula.",
+      "hypotheses": "The graph family and positivity premises stay on the input side of the implication. Strict positivity of the coefficients stays inside the requested conclusion.",
+      "nonvacuity": "The archived path counterexample makes the formula at index two force a zero coefficient, which contradicts the requested strict positivity.",
+      "quantifiers": "The conclusion quantifies a single coefficient sequence. Its positivity applies to every positive index and its recurrence to every index at least two.",
+      "scope_and_credit": "Theorem Two dot One lists the strictly positive decomposition hypotheses and Section Six asks if they are necessary. Trureturing refutes necessity using the constant sequence one, whose realizing graphs are legal at every stage.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8746a0effc8d18de0433aaac10a12a00fe7648655db445c1804131271f110257",
+  "repository": "lean4human/L4H-20261211-070353-8079-NecessityOfTheGeneralizedActionGraphConstructionConditions",
+  "reviewer_operation": "site-review-fy4MemIU2yOtmOIXU2cVxTY8BXO-3QHy8XMyxinVCKI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final question in Section Six asks whether the hypotheses of Theorem Two dot One are necessary. These hypotheses are initial normalization and one strictly positive coefficient sequence with its first value fixed and the recurrence at every later index. The ambient domain is positive integer sequences. Existence means a single stage-indexed graph family satisfying all three axioms of Definition Four dot One, with the label shifts described in Section Four subsection One. The stage-zero argument also appears as Lemma Four dot Two. The theorem gives existence in the sufficient direction and specifies root multiplicities in its construction. The converse asks for the numerical conditions on every realizable sequence, independently of which graphs realize that sequence. It includes the super Catalan family only as a possible input. The frozen Lean proposition expresses this full implication. The pinned Trureturing path counterexample realizes the constant sequence one and rules out a sequence of coefficients that are all strictly positive.",
+  "source_digest": "eeaf1e7a93e694574ae00f28ee9b63b47fc45bab600bb8689d91c3cc1ea221b5",
+  "target_id": "proposition"
+}
