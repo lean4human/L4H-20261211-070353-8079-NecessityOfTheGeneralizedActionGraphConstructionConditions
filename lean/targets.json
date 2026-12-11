@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-070353-8079-NecessityOfTheGeneralizedActionGraphConstructionConditions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Must every sequence $(s_n)_{n\\ge 0}$ that admits a sequence of generalized action graphs satisfy the following conditions? The initial term is $s_0=1$, and there is a sequence $(z_i)_{i\\ge 1}$ of strictly positive integers such that $z_1=s_1$ and, for every integer $n\\ge 2$,\n$$\ns_n=z_n+\\sum_{i=1}^{n-1}z_i s_{n-i}.\n$$",
+          "title": "Are the construction conditions for generalized action graphs necessary?",
+          "value": "Asks whether the sufficient construction criterion also gives a necessary restriction on every sequence represented by generalized action graphs."
+        },
+        "zh": {
+          "statement": "对于每个能够由广义作用图序列实现的数列 $(s_n)_{n\\ge 0}$，下列条件是否必然成立？首项为 $s_0=1$，且存在严格正整数数列 $(z_i)_{i\\ge 1}$，使得 $z_1=s_1$，并且对每个整数 $n\\ge 2$，\n$$\ns_n=z_n+\\sum_{i=1}^{n-1}z_i s_{n-i}.\n$$",
+          "title": "广义作用图的构造条件是否必要？",
+          "value": "询问已知的充分构造判据是否也给出了所有可由广义作用图实现的数列必须满足的限制。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sarah Klanderman",
+          "Katy McDicken",
+          "Amelia Tebbe"
+        ],
+        "locator": "Section Six, Further Questions, final paragraph on page fifteen. See Theorem Two dot One on page one and Definition Four dot One and the isomorphism convention on page nine.",
+        "path": "README.md",
+        "prior_credit": "Klanderman, McDicken, and Tebbe pose the necessity question and prove the sufficient direction. Section Five credits Ali Cochran with the earlier recurrence for the multiplicities at the root.",
+        "revision": "7a7706fa1703f9d268ef8ded1dba527b4e90d6d5",
+        "sha256": "eeaf1e7a93e694574ae00f28ee9b63b47fc45bab600bb8689d91c3cc1ea221b5"
+      },
+      "state": "preparing",
+      "target_digest": "867c9e664430f6c8d4979ab2e037ea40efeb3380617c72d7ac2bb4283f7a10fa"
+    }
+  }
 }
